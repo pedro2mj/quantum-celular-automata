@@ -1,0 +1,411 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{helvet}
+\usepackage[english]{babel}
+
+\usepackage{braket}
+\usepackage{graphicx}
+\graphicspath{{./images/}}
+\setbeamertemplate{caption}[numbered]
+\setbeamerfont{caption}{size=\footnotesize}
+
+\usecolortheme{tum}
+\useoutertheme{tum}
+
+\setbeamerfont{author}{size=\footnotesize}
+\setbeamerfont{date}{size=\scriptsize}
+\setbeamerfont{date}{size=\scriptsize}
+
+\useinnertheme{rectangles}
+
+\usepackage{pgf}  
+\usepackage{tikz}
+\logo{\pgfputat{\pgfxy(-0.2, 8.9)}{\pgfbox[right,top]{
+\begin{tikzpicture}[y=0.38pt, x=0.38pt,yscale=-1, inner sep=0pt, outer sep=0pt]
+\begin{scope}[cm={{1.25,0.0,0.0,-1.25,(0.0,35.4325)}}]
+    \path[fill=tum,nonzero rule] (4.8090,23.2950) -- (4.8090,-0.0020) --
+      (9.8590,-0.0020) -- (9.8590,23.2600) -- (15.4730,23.2600) -- (15.4730,-0.0020)
+      -- (31.5390,-0.0020) -- (31.5390,23.0140) -- (37.2580,23.0140) --
+      (37.2580,0.0060) -- (42.5550,0.0060) -- (42.5550,23.0140) -- (48.3440,23.0140)
+      -- (48.3440,0.0060) -- (53.6410,0.0060) -- (53.6410,28.3460) --
+      (26.4530,28.3460) -- (26.4530,5.1580) -- (20.6290,5.1580) -- (20.6290,28.3110)
+      -- (-0.0000,28.3110) -- (-0.0000,23.2950) -- (4.8090,23.2950) -- cycle;
+\end{scope}
+\end{tikzpicture}
+}}}
+
+\setbeamertemplate{title page}
+{
+	\vbox{}
+	\vfill
+	\begin{flushleft}
+		\begin{beamercolorbox}[sep=8pt,left]{title}
+			\usebeamerfont{title}\inserttitle\par%
+			\ifx\insertsubtitle\@empty%
+			\else%
+				\vskip0.25em%
+				{\usebeamerfont{subtitle}\usebeamercolor[fg]{subtitle}\insertsubtitle\par}%
+			\fi%
+    	\end{beamercolorbox}%
+    	\vskip1em\par
+		\begin{beamercolorbox}[sep=8pt,left]{author}
+		\usebeamerfont{author}\insertauthor
+		\end{beamercolorbox}
+		\begin{beamercolorbox}[sep=8pt,left]{institute}
+		\usebeamerfont{institute}\insertinstitute
+		\end{beamercolorbox}
+		\begin{beamercolorbox}[sep=8pt,left]{date}
+		%\usebeamerfont{date}\insertdate
+		\end{beamercolorbox}\vskip0.5em
+		{\usebeamercolor[fg]{titlegraphic}\inserttitlegraphic\par}
+	\end{flushleft}
+	\vfill
+}
+
+\mode<presentation>
+
+\title{Cellular Automata for Universal Quantum Computation}
+\subtitle{Simulation of a Quantum Computer using 2D QCAs}
+
+\author{Pedro Muñoz Jiménez}
+\institute[]{Seminar: Advanced Topics of Quantum Computing}
+
+\begin{document}
+
+\begin{frame}
+\titlepage
+\end{frame}
+
+\begin{frame}
+\frametitle{What is a QCA?}
+\framesubtitle{Introduction and Defintion}
+
+Definition
+\begin{itemize}
+	\item Quantum version of Cellular Automata (e.g. Conway's Game of Life)
+	\item Unitary locality preserving operator
+\end{itemize}
+
+\vspace{5mm}
+Applications
+\begin{itemize}
+	\item Simulation of Physics
+	\item QCAs as quantum computers 
+	
+\end{itemize}
+\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{QCAs for quantum computation}
+	\framesubtitle{}
+	
+	QCAs as universal quantum computers
+	\begin{itemize}
+		\item Can efficiently simulate turing machines
+		\item Traslationally invariant QCAs
+	\end{itemize}
+	\vspace{5mm}
+	Advantages
+	\begin{itemize}
+		\item No need for single or few-qubit addresability
+	\end{itemize}
+	
+	\vfill
+\end{frame}
+
+\begin{frame}{Customized caption}
+	\frametitle{A QCA efficiently simulating quantum circuits}
+	\framesubtitle{Construction of the automaton}
+	
+	
+	\begin{itemize}
+		\item Margolus partitioning scheme
+		\begin{itemize}
+			\item Two-dimensional lattice 
+			\item Periodic boundary conditions
+			\item cells of size 2x2
+		\end{itemize}
+		\item Program and the input data for the algorithm encododed in the initial state of the QCA
+	\end{itemize}	
+	
+	
+	\begin{figure}
+		\centering
+		\includegraphics[scale=0.3]{margolus_cell_transition}
+		\caption[]{Margolus cell transition}
+		\label{fig:margolus}
+	\end{figure}
+	\vfill	
+\end{frame}
+
+\begin{frame}
+	
+	\frametitle{A QCA efficiently simulating quantum circuits}
+	\framesubtitle{Time evolution}
+	
+	\begin{itemize}
+		\item $t$ even: upper left corner coordinates of each cell are both even			
+		\begin{itemize}
+			\item Data: even columns
+			\item Program: odd columns
+		\end{itemize}
+		\item $t$ odd: upper left corner coordinates of each cell are both odd		
+		\begin{itemize}
+			\item Data: odd columns
+			\item Program: even columns
+		\end{itemize}
+	\end{itemize}
+	
+	\begin{figure}
+		\centering
+		\includegraphics[scale=0.4]{transition_QCA}
+		\caption{Before and after the first transition.}
+		\label{fig:margolus}
+	\end{figure}
+	
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{A QCA efficiently simulating quantum circuits}
+	\framesubtitle{Time evolution}
+	
+	Unitary transition function $\tau$:
+	
+	$$
+	\tau = S(1,3)S(2,4)H_1C_3[Z_1^{1/4}]C_4[C_1[Z_2]]
+	$$
+	
+	
+	\begin{itemize}
+		\item $S(1,3)$: Swap qubits 1 and 3
+		\item $S(2,4)$: Swap qubits 2 and 4
+		\item $C_3[Z_1^{1/4}]$: $\pi/4$-phase shift gate on qubit 1
+		\item $C_1[C_2[Z_2]]$: Z gate over qubit 2
+	\end{itemize}
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{A QCA efficiently simulating quantum circuits}
+	\framesubtitle{Quantum circuit representation}
+	
+	The arrows represent the classically controlled qubits.
+	
+	\begin{figure}
+		\centering
+		\includegraphics[scale=0.4]{quantum_logic_network_QCA}
+		\caption{Quantum logic network simulated by the QCA}
+		\label{fig:margolus}
+	\end{figure}
+	\vfill	
+\end{frame}
+
+
+\begin{frame}
+	\frametitle{A QCA efficiently simulating a quantum system}
+	\framesubtitle{Final data vector}
+	
+	\begin{itemize}
+		\item $\ket{D_0}$ is  the only data register relevant for the computation. 
+		\item After r steps:
+	\end{itemize}
+
+	
+	After r steps:
+	
+	$$
+	\ket{D_0(r)} = \Biggl(\prod_{k=1}^{r}U(p_k)\Biggl)\ket{D_0(0)}
+	$$
+	
+	Where 
+	\begin{itemize}
+		\item $\ket{D_0(0)}$ is the initial state of the data register
+		\item $U(p_k)$ is an unitary transformation chosen by p
+	\end{itemize}
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Universal gate set}
+	\framesubtitle{Gate combination}
+	
+	\begin{itemize}	
+		\item This set of gates is proven to be universal [2]
+		\item Basic gates:
+	\end{itemize}
+	
+	\vspace{5mm}	
+	
+	
+	$$
+	p^{(3)} = 
+	\begin{cases}
+		
+	0\hspace{1mm}000\hspace{1mm}000\hspace{1mm}000,\hspace{2mm}for\hspace{1mm}U=I\\
+	
+	0\hspace{1mm}101\hspace{1mm}101\hspace{1mm}101,\hspace{2mm}for\hspace{1mm}U=H\\
+	
+	1\hspace{1mm}000\hspace{1mm}000\hspace{1mm}000,\hspace{2mm}for\hspace{1mm}U=U_z[\pi/4]
+	\end{cases}  
+	$$
+	$$
+	\text{with all $p^{(4)} = 0$}
+	$$
+	
+	
+	\vspace{5mm}
+	\begin{itemize}
+		\item CNOT: combine $C_1[C_2[Z_2]]$ and two Hadamard gates
+	\end{itemize}
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Code}
+	\framesubtitle{Lattice class}
+	
+	Lattice class
+	\begin{itemize}
+		\item Parameters:
+		\begin{itemize}
+			\item Data vector D
+			\item Array of program instructions p
+		\end{itemize}
+		\item Methods:
+		\begin{itemize}
+			\item Unitary transformations 
+			\item Run program
+			\item Measurement
+		\end{itemize}
+	\end{itemize}
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Code}
+	\framesubtitle{Gates creation}
+	
+	Function to generate the program array:
+	\begin{itemize}
+		\item input: circuit gates
+		\item output: program array composed of 0s and 1s
+	\end{itemize}	
+	
+	Some of the gates:
+	\begin{itemize}
+		\item The basic gates: $Id$, $H$, $Z^{1/4}$
+		\item $CNOT = H_2 C_4[C_1[Z_2]] H_2$
+		\item $Z = (Z^{1/4})^4$
+		\item $X = HZH$
+		\item $SWAP (next\hspace{0.5mm}neighbour) = CNOT\hspace{0.5mm}H_2\hspace{0.5mm}CNOT\hspace{0.5mm}H_2\hspace{0.5mm}CNOT$
+		\item etc.
+	\end{itemize}
+	\vfill
+	
+\end{frame}
+
+\begin{frame}
+	\frametitle{Practical example: Deutsch-Jozsa algorithm}
+	\framesubtitle{Algorithm description}
+	
+	Problem: Unknow function
+	$$
+	f: \{0,1\}^{n} \rightarrow \{0,1\}
+	$$
+	
+	\begin{itemize}
+		\item Input: n-bit binary values
+		\item Output: Either a 0 or a 1
+		\item The function can be either:
+		\begin{itemize}
+			\item Constant (same output always)
+			\item Balanced (50\% 0, 50\% 1)
+		\end{itemize}
+	\end{itemize}
+	\vspace {5mm}	
+	Task: Determine whether $f$ is constant or balanced using the oracle.	
+	
+	\vfill	
+\end{frame}
+
+\begin{frame}
+	\frametitle{Practical example: Deutsch-Jozsa algorithm}
+	\framesubtitle{Quantum circuit}
+	
+	In the end, we measure the eigenvector $|0>^{\otimes n}$, whose probability is:
+	
+	\begin{itemize}
+		\item 1: if the function is constant
+		\item 0: if the function is balanced
+	\end{itemize}
+	\vspace{5mm}
+	\begin{figure}
+		\centering
+		\includegraphics[scale=0.25]{Deutsch-Jozsa_algorithm_circuit}
+		\caption{Deutsch-Jozsa algorithm circuit}
+		\label{fig:margolus}
+	\end{figure}
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Practical example: Deutsch-Jozsa algorithm}
+	\framesubtitle{Implementation and results}
+	
+	Initialize the data vector as:
+	
+	$$
+	\ket{D_0(0)} = \ket{0}^{\otimes (2s-1)}\ket{1} 
+	$$
+	
+	where $s$ is the number of QCAs
+	
+	
+	\begin{figure}
+		\centering
+		\includegraphics[scale=0.5]{Deutsch_Jozsa_code_lattice_creation}
+		\caption{Deutsch-Jozsa lattice creation}
+		\label{fig:margolus}
+	\end{figure}
+	
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{Practical example: Deutsch-Jozsa algorithm}
+	\framesubtitle{Implementation and results}
+	
+	I implemented 4 different oracles: 
+	\begin{itemize}
+		\item Constant 0: Every output is 0
+		\item Constant 1: Every output is 1
+		\item Balanced 0: Every even number's output is 0
+		\item Balanced 1: Every even number's output is 1
+	\end{itemize}
+	
+	All of them returned the right result
+	
+	\begin{figure}
+		\centering
+		\includegraphics[scale=0.5]{Deutsch-Jozsa_algorithm_constant_result}
+		\caption{Program output for a constant oracle}
+		\label{fig:margolus}
+	\end{figure}	
+	
+	\vfill
+\end{frame}
+
+\begin{frame}
+	\frametitle{References}
+	
+	\begin{enumerate}
+		\item R. Raussendorf. Quantum cellular automaton for universal quantum computation. Phys. Rev. A, 72:022301, 2005. DOI: https://doi.org/10.1103/PhysRevA.72.022301.
+		\item Boykin, P. O., Mor, T., Pulver, M., Roychowdhury, V., \& Vatan, F. (2000). A new universal and fault-tolerant quantum basis. Information Processing Letters, 75(3), 101–107. https://doi.org/10.1016/s0020-0190(00)00084-3
+		\item https://en.wikipedia.org/wiki/Deutsch%E2%80%93Jozsa_algorithm
+	\end{enumerate}
+	\vfill
+\end{frame}
+
+\end{document}
